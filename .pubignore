@@ -1,0 +1,18 @@
+# Generated files
+build/
+.dart_tool/
+coverage/
+
+# IDE metadata
+.idea/
+.vscode/
+*.iml
+
+# Local files
+.env
+.env.*
+*.local
+*.log
+
+# CI / repository-only metadata
+.github/

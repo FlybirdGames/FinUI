@@ -4,6 +4,13 @@
  * Copyright (c) 2026 by FlybirdGames, Licensed under the MIT License.
  */
 
+/// FinUI public package entrypoint.
+///
+/// Import this file from applications and packages:
+///
+/// ```dart
+/// import 'package:fin_ui/fin_ui.dart';
+/// ```
 export 'app_bottom_tab_bar.dart';
 export 'app_button.dart';
 export 'app_colors.dart';

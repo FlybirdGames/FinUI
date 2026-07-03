@@ -190,7 +190,7 @@ class _FuiSplitMasterList<T> extends StatelessWidget {
                 itemCount: items.length,
               ),
             ),
-            ?footer,
+            if (footer != null) footer!,
           ],
         ),
       ),

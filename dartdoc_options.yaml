@@ -1,0 +1,8 @@
+dartdoc:
+  categories:
+    Theme:
+      markdown: docs/navigation.md
+      name: Theme and navigation
+  categoryOrder:
+    - Theme
+  showUndocumentedCategories: true

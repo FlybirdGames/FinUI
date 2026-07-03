@@ -1,34 +1,31 @@
-# Miscellaneous
-*.class
-*.log
-*.pyc
-*.swp
-.DS_Store
-.atom/
-.buildlog/
-.history
-.svn/
-migrate_working_dir/
-
-# IntelliJ related
-*.iml
-*.ipr
-*.iws
-.idea/
-
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
-
-# Flutter/Dart/Pub related
-# Libraries should not include pubspec.lock, per https://dart.dev/guides/libraries/private-files#pubspeclock.
-/pubspec.lock
-**/doc/api/
+# Dart / Flutter
 .dart_tool/
+.packages
+.pub/
+build/
+coverage/
+.flutter-plugins
 .flutter-plugins-dependencies
-/build/
-/coverage/
+
+# Pub package output
+*.tar.gz
+
+# IDE / editors
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Local environment
+.env
+.env.*
+*.local
+
+# Generated logs
+*.log
+.editorconfig
 .codegraph
-.idea
-.dart_tool
+pubspec.lock

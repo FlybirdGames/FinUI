@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Publishing checklist
+    url: https://github.com/FlybirdGames/FinUI/blob/main/docs/publishing.md
+    about: Check package publishing requirements before opening release issues.
