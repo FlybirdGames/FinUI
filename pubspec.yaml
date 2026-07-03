@@ -1,0 +1,30 @@
+name: fin_ui
+description: A reusable Flutter UI foundation with adaptive navigation, theme tokens, and polished app controls.
+version: 0.1.0
+homepage: https://github.com/FlybirdGames/FinUI
+repository: https://github.com/FlybirdGames/FinUI
+issue_tracker: https://github.com/FlybirdGames/FinUI/issues
+topics:
+  - flutter
+  - ui
+  - design-system
+  - adaptive
+  - navigation
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.35.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  dynamic_color: ^1.7.0
+  fluentui_system_icons: ^1.1.273
+  get: ^4.7.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
