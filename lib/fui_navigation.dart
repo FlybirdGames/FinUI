@@ -7,6 +7,7 @@
 import 'package:flutter/material.dart';
 import 'package:fin_ui/app_bottom_tab_bar.dart';
 import 'package:fin_ui/app_context.dart';
+import 'package:fin_ui/app_icons.dart';
 import 'package:fin_ui/app_tokens.dart';
 import 'package:fin_ui/fui_theme.dart';
 
@@ -44,13 +45,18 @@ abstract final class FuiNavigation {
     return _FuiSecondaryPaneScope.maybeOf(context)?.canPop ?? false;
   }
 
-  static void closeCurrent(BuildContext context) {
+  static void closeCurrent(BuildContext context, {bool force = false}) {
     final secondaryScope = _FuiSecondaryPaneScope.maybeOf(context);
     if (secondaryScope?.isSecondaryPane ?? false) {
       secondaryScope!.close();
       return;
     }
-    Navigator.of(context).maybePop();
+    final navigator = Navigator.of(context);
+    if (force) {
+      if (navigator.canPop()) navigator.pop();
+      return;
+    }
+    navigator.maybePop();
   }
 
   static Future<void> openDetail(
@@ -63,11 +69,16 @@ abstract final class FuiNavigation {
     bool fullscreenDialog = false,
     bool barrierDismissible = true,
     bool preferSecondaryPane = true,
+    bool useSafeArea = true,
   }) async {
+    final detailBuilder = useSafeArea
+        ? (BuildContext context) =>
+              FuiNavigationContent(child: Builder(builder: builder))
+        : builder;
     final scope = _FuiNavigationScope.maybeOf(context);
     if (preferSecondaryPane && scope?.layout == FuiNavigationLayout.split) {
       await scope!.showSecondary(
-        builder,
+        detailBuilder,
         replace: !FuiNavigation.isSecondaryPane(context),
       );
       return;
@@ -82,14 +93,14 @@ abstract final class FuiNavigation {
         await Navigator.of(context).push<void>(
           FuiPageRoute<void>(
             fullscreenDialog: fullscreenDialog,
-            builder: builder,
+            builder: detailBuilder,
           ),
         );
       case FuiCompactDetailPresentation.bottomSheet:
         await showModalBottomSheet<void>(
           context: context,
           isScrollControlled: true,
-          useSafeArea: true,
+          useSafeArea: useSafeArea,
           builder: (context) => FractionallySizedBox(
             heightFactor: 0.88,
             child: Builder(builder: builder),
@@ -117,6 +128,48 @@ abstract final class FuiNavigation {
       return presentation;
     }
     return FuiCompactDetailPresentation.push;
+  }
+}
+
+/// Applies the system insets expected by content hosted in FinUI navigation.
+///
+/// [FuiNavigationShell] and [FuiNavigation.openDetail] apply this widget by
+/// default. It remains public for custom navigation hosts that need the same
+/// layout contract.
+class FuiNavigationContent extends StatelessWidget {
+  const FuiNavigationContent({
+    super.key,
+    required this.child,
+    this.left = true,
+    this.top = true,
+    this.right = true,
+    this.bottom = true,
+    this.minimum = EdgeInsets.zero,
+    this.maintainBottomViewPadding = false,
+  });
+
+  final Widget child;
+  final bool left;
+  final bool top;
+  final bool right;
+  final bool bottom;
+  final EdgeInsets minimum;
+  final bool maintainBottomViewPadding;
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: context.colors.background,
+      child: SafeArea(
+        left: left,
+        top: top,
+        right: right,
+        bottom: bottom,
+        minimum: minimum,
+        maintainBottomViewPadding: maintainBottomViewPadding,
+        child: child,
+      ),
+    );
   }
 }
 
@@ -226,7 +279,7 @@ class FuiSplitNavigationPlan {
 @immutable
 class FuiSecondaryPlaceholderData {
   const FuiSecondaryPlaceholderData({
-    this.icon = Icons.open_in_new,
+    this.icon = FUIIcons.open,
     this.title = '选择内容',
     this.subtitle = '打开内容后在这里显示详情',
   });
@@ -250,6 +303,7 @@ class FuiNavigationShell extends StatefulWidget {
     this.railFooter,
     this.defaultSecondaryPage,
     this.splitPlan = const FuiSplitNavigationPlan(),
+    this.useSafeArea = true,
   });
 
   FuiNavigationShell.legacy({
@@ -266,6 +320,7 @@ class FuiNavigationShell extends StatefulWidget {
     this.railFooter,
     this.defaultSecondaryPage,
     this.splitPlan = const FuiSplitNavigationPlan(),
+    this.useSafeArea = true,
   }) : assert(destinations.length == pages.length),
        items = [
          for (var i = 0; i < destinations.length; i++)
@@ -283,6 +338,7 @@ class FuiNavigationShell extends StatefulWidget {
   final Widget? railFooter;
   final Widget? defaultSecondaryPage;
   final FuiSplitNavigationPlan splitPlan;
+  final bool useSafeArea;
 
   @override
   State<FuiNavigationShell> createState() => _FuiNavigationShellState();
@@ -344,11 +400,13 @@ class _FuiNavigationShellState extends State<FuiNavigationShell> {
                 defaultSecondaryPage: widget.defaultSecondaryPage,
                 secondaryNavigatorKey: _secondaryNavigatorKey,
                 secondaryResetVersion: _secondaryResetVersion,
+                useSafeArea: widget.useSafeArea,
               )
             : _FuiBottomBarScaffold(
                 selectedIndex: widget.selectedIndex,
                 onSelected: _handleSelected,
                 items: widget.items,
+                useSafeArea: widget.useSafeArea,
               );
         return _FuiNavigationScope(
           layout: layout,
@@ -387,19 +445,27 @@ class _FuiBottomBarScaffold extends StatelessWidget {
     required this.selectedIndex,
     required this.onSelected,
     required this.items,
+    required this.useSafeArea,
   });
 
   final int selectedIndex;
   final ValueChanged<int> onSelected;
   final List<FuiNavigationItem> items;
+  final bool useSafeArea;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: RepaintBoundary(
-        child: IndexedStack(
-          index: selectedIndex,
-          children: items.map((item) => item.page).toList(growable: false),
+      body: FuiNavigationContent(
+        top: useSafeArea,
+        left: useSafeArea,
+        right: useSafeArea,
+        bottom: false,
+        child: RepaintBoundary(
+          child: IndexedStack(
+            index: selectedIndex,
+            children: items.map((item) => item.page).toList(growable: false),
+          ),
         ),
       ),
       bottomNavigationBar: FUIBottomTabBar(
@@ -426,6 +492,7 @@ class _FuiRailScaffold extends StatelessWidget {
     this.defaultSecondaryPage,
     this.secondaryNavigatorKey,
     this.secondaryResetVersion = 0,
+    required this.useSafeArea,
   });
 
   final int selectedIndex;
@@ -439,14 +506,21 @@ class _FuiRailScaffold extends StatelessWidget {
   final Widget? defaultSecondaryPage;
   final GlobalKey<_FuiSecondaryNavigatorState>? secondaryNavigatorKey;
   final int secondaryResetVersion;
+  final bool useSafeArea;
 
   @override
   Widget build(BuildContext context) {
     final selectedItem = items[selectedIndex];
-    final primary = RepaintBoundary(
-      child: IndexedStack(
-        index: selectedIndex,
-        children: items.map((item) => item.page).toList(growable: false),
+    final primary = FuiNavigationContent(
+      left: false,
+      top: useSafeArea,
+      right: useSafeArea && layout != FuiNavigationLayout.split,
+      bottom: useSafeArea,
+      child: RepaintBoundary(
+        child: IndexedStack(
+          index: selectedIndex,
+          children: items.map((item) => item.page).toList(growable: false),
+        ),
       ),
     );
     final secondary =
@@ -479,15 +553,21 @@ class _FuiRailScaffold extends StatelessWidget {
             SizedBox(width: splitPlan.masterWidth, child: primary),
             _FuiPaneDivider(),
             Expanded(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minWidth: splitPlan.minSupplementaryWidth,
-                ),
-                child: _FuiSecondaryNavigator(
-                  key: secondaryNavigatorKey,
-                  base: secondary,
-                  resetVersion: secondaryResetVersion,
-                  onClose: () {},
+              child: FuiNavigationContent(
+                left: false,
+                top: useSafeArea,
+                right: useSafeArea,
+                bottom: useSafeArea,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minWidth: splitPlan.minSupplementaryWidth,
+                  ),
+                  child: _FuiSecondaryNavigator(
+                    key: secondaryNavigatorKey,
+                    base: secondary,
+                    resetVersion: secondaryResetVersion,
+                    onClose: () {},
+                  ),
                 ),
               ),
             ),

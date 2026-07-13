@@ -243,6 +243,8 @@ abstract final class FuiTheme {
           ? Brightness.dark
           : Brightness.light,
       systemNavigationBarDividerColor: Colors.transparent,
+      systemStatusBarContrastEnforced: false,
+      systemNavigationBarContrastEnforced: false,
     );
   }
 }

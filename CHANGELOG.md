@@ -4,6 +4,25 @@ All notable changes to this package are documented here.
 
 The format follows the common Keep a Changelog style, and this package uses semantic versioning while the public API stabilizes.
 
+## 0.1.1 - 2026-07-14
+
+### Added
+
+- Added `FUIAppBar`, `FUIDialog`, and `FUIFloatingActionButton` as styled replacements for direct Material page actions.
+- Added `FUISelectionTile` and `FUISlider` for consistent choice and numeric input styling.
+- Added `FUIRefresh` with Fluent refresh indicators, load-more support, and localized status text.
+
+### Changed
+
+- Added ghost buttons, danger icon buttons, icon-button loading states, and configurable icon-button sizing.
+- `FUIProgressBar` now supports indeterminate progress.
+- Navigation content now applies system safe areas consistently across compact and split layouts.
+
+### Fixed
+
+- Fixed refresh indicator visibility, sizing, and rotation alignment for pull-to-refresh and load-more states.
+- Replaced remaining default Material glyphs in FinUI controls with Fluent system icons.
+
 ## 0.1.0
 
 ### Added

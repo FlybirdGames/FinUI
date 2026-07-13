@@ -27,6 +27,22 @@ class FUIToast {
       return;
     }
 
+    _showInOverlay(
+      overlay,
+      message: message,
+      title: title,
+      type: type,
+      duration: duration,
+    );
+  }
+
+  static void _showInOverlay(
+    OverlayState overlay, {
+    required String message,
+    String? title,
+    required FUIToastType type,
+    required Duration duration,
+  }) {
     _removeCurrent(immediate: true);
 
     late final OverlayEntry entry;
@@ -63,6 +79,18 @@ class FUIToast {
     FUIToastType type = FUIToastType.info,
     Duration duration = const Duration(seconds: 2),
   }) {
+    final overlay = Get.key.currentState?.overlay;
+    if (overlay != null) {
+      _showInOverlay(
+        overlay,
+        message: message,
+        title: title,
+        type: type,
+        duration: duration,
+      );
+      return;
+    }
+
     final context = Get.overlayContext ?? Get.context;
     if (context == null) {
       return;

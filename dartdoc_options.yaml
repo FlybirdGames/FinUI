@@ -1,7 +1,7 @@
 dartdoc:
   categories:
     Theme:
-      markdown: docs/navigation.md
+      markdown: doc/navigation.md
       name: Theme and navigation
   categoryOrder:
     - Theme

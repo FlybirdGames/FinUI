@@ -8,7 +8,7 @@ The package is intentionally conservative: it uses Flutter `ThemeData`, `Materia
 
 - Theme system: `FuiTheme.light()`, `FuiTheme.dark()`, `FuiAccent`, dynamic system accent support, palette extension, typography defaults, scroll behavior, and page transition policy.
 - Design tokens: spacing, radius, icon sizes, animation durations, page/card/tile insets.
-- Controls: buttons, icon buttons, text fields, combo boxes, tags, tiles, sections, surfaces, progress bars, empty states, bottom tabs, navigation rail, and toast.
+- Controls: buttons, icon buttons, text fields, combo boxes, tags, tiles, sections, surfaces, progress bars, refresh indicators, empty states, bottom tabs, navigation rail, and toast.
 - Adaptive navigation: `FuiNavigationShell` switches between bottom tabs, navigation rail, and split layout from screen width.
 - Detail navigation: `FuiNavigation.openDetail()` keeps one API for compact full-page pushes, bottom sheets, dialogs, and wide-screen secondary panes.
 - Split layout: `FuiAdaptiveSplitScaffold` and `FuiSplitNavigationScaffold` cover common master-detail and optional supplementary-pane screens.
@@ -20,7 +20,7 @@ Use the package from pub.dev after it is published:
 
 ```yaml
 dependencies:
-  fin_ui: ^0.1.0
+  fin_ui: ^0.1.1
 ```
 
 For local development before publishing:
@@ -241,10 +241,11 @@ Common controls exported by the package:
 | Area | API |
 | --- | --- |
 | Layout | `FUIPage`, `FUISurface`, `FUISection`, `FUITile` |
-| Input | `FUITextField`, `FUIComboBox`, `FUISegmentedControl` |
-| Actions | `FUIButton`, `FUIIconButton` |
-| Feedback | `FUIToast`, `FUIProgressBar`, `FUIEmptyState`, `FUITag` |
-| Navigation | `FUIBottomTabBar`, `FUINavRail`, `FuiNavigationShell`, `FuiNavigation.openDetail()` |
+| Input | `FUITextField`, `FUIComboBox`, `FUISegmentedControl`, `FUISelectionTile`, `FUISlider` |
+| Actions | `FUIButton`, `FUIIconButton`, `FUIFloatingActionButton` |
+| Feedback | `FUIToast`, `FUIProgressBar`, `FUIRefresh`, `FUIEmptyState`, `FUITag` |
+| Navigation | `FUIAppBar`, `FUIButtonGroupTabBar`, `FUIBottomTabBar`, `FUINavRail`, `FuiNavigationShell`, `FuiNavigation.openDetail()` |
+| Overlays | `FUIDialog`, `FUIToast` |
 
 Toast can be shown with an explicit context:
 

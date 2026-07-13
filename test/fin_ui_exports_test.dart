@@ -7,5 +7,19 @@ void main() {
     expect(FUITokens.gap4, 4);
     expect(FUIColors.light.primary, isA<Color>());
     expect(FuiTheme.light(), isA<ThemeData>());
+    expect(
+      const FUIButtonGroupTabItem(icon: Icons.home, label: 'Home'),
+      isA<FUIButtonGroupTabItem>(),
+    );
+    expect(
+      const FuiNavigationContent(child: SizedBox()),
+      isA<FuiNavigationContent>(),
+    );
+    expect(
+      const FUIFloatingActionButton(icon: FUIIcons.add),
+      isA<FUIFloatingActionButton>(),
+    );
+    expect(const FUISlider(value: 0.5, onChanged: null), isA<FUISlider>());
+    expect(FUIRefreshController(), isA<FUIRefreshController>());
   });
 }

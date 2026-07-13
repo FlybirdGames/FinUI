@@ -8,7 +8,7 @@ import 'package:fin_ui/app_context.dart';
 import 'package:fin_ui/app_tokens.dart';
 import 'package:flutter/material.dart';
 
-enum FUIButtonVariant { primary, secondary, danger }
+enum FUIButtonVariant { primary, secondary, ghost, danger }
 
 class FUIButton extends StatelessWidget {
   const FUIButton({
@@ -51,6 +51,11 @@ class FUIButton extends StatelessWidget {
         fg = colors.primary;
         borderCol = colors.primary.withValues(alpha: 0.25);
         break;
+      case FUIButtonVariant.ghost:
+        bg = Colors.transparent;
+        fg = colors.primary;
+        borderCol = null;
+        break;
       case FUIButtonVariant.danger:
         bg = colors.dangerSoft;
         fg = colors.danger;
@@ -63,7 +68,11 @@ class FUIButton extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 18),
       backgroundColor: bg,
       foregroundColor: fg,
-      disabledBackgroundColor: loading ? bg : colors.border,
+      disabledBackgroundColor: loading
+          ? bg
+          : variant == FUIButtonVariant.ghost
+          ? Colors.transparent
+          : colors.border,
       disabledForegroundColor: loading ? fg : colors.textDisabled,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(FUITokens.radiusMd),

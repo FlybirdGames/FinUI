@@ -47,7 +47,9 @@ abstract final class FUIIcons {
 
   static const IconData info = FluentIcons.info_24_regular;
   static const IconData checkmark = FluentIcons.checkmark_24_regular;
+  static const IconData checkmarkSmall = FluentIcons.checkmark_16_regular;
   static const IconData check = FluentIcons.checkmark_circle_24_regular;
+  static const IconData circleFilled = FluentIcons.circle_12_filled;
   static const IconData error = FluentIcons.error_circle_24_regular;
   static const IconData warning = FluentIcons.warning_24_regular;
 
@@ -78,6 +80,7 @@ abstract final class FUIIcons {
   static const IconData close = FluentIcons.dismiss_24_regular;
   static const IconData copy = FluentIcons.copy_24_regular;
   static const IconData more = FluentIcons.more_horizontal_24_regular;
+  static const IconData open = FluentIcons.open_24_regular;
 
   static const IconData empty = FluentIcons.inprivate_account_24_regular;
 }

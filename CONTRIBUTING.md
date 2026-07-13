@@ -36,7 +36,7 @@ The route animation policy is part of the package design.
 - `FuiPageRoute.buildTransitions()` may force `FuiTheme.pageTransitionsTheme`, but it must delegate to `super.buildTransitions()`.
 - Do not replace this with `PageRouteBuilder` plus guessed `SlideTransition`, `FadeTransition`, or custom durations.
 
-See `docs/navigation.md` for the rationale.
+See `doc/navigation.md` for the rationale.
 
 ## Pull requests
 

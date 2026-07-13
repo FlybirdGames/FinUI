@@ -80,7 +80,10 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return FUIPage(
       children: [
-        const _PageTitle(title: 'FinUI', subtitle: 'Theme, controls, and adaptive navigation.'),
+        const _PageTitle(
+          title: 'FinUI',
+          subtitle: 'Theme, controls, and adaptive navigation.',
+        ),
         const SizedBox(height: FUITokens.gap16),
         FUISection(
           title: 'Actions',
@@ -128,7 +131,10 @@ class SchedulePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return const FUIPage(
       children: [
-        _PageTitle(title: 'Schedule', subtitle: 'Example page kept alive by IndexedStack.'),
+        _PageTitle(
+          title: 'Schedule',
+          subtitle: 'Example page kept alive by IndexedStack.',
+        ),
         SizedBox(height: FUITokens.gap16),
         FUISection(
           title: 'Today',
@@ -171,9 +177,21 @@ class _SettingsPageState extends State<SettingsPage> {
         FUISegmentedControl<String>(
           value: mode,
           items: const [
-            FUISegmentedItem(value: 'light', label: 'Light', icon: FUIIcons.lightMode),
-            FUISegmentedItem(value: 'dark', label: 'Dark', icon: FUIIcons.darkMode),
-            FUISegmentedItem(value: 'auto', label: 'Auto', icon: FUIIcons.autoBrightness),
+            FUISegmentedItem(
+              value: 'light',
+              label: 'Light',
+              icon: FUIIcons.lightMode,
+            ),
+            FUISegmentedItem(
+              value: 'dark',
+              label: 'Dark',
+              icon: FUIIcons.darkMode,
+            ),
+            FUISegmentedItem(
+              value: 'auto',
+              label: 'Auto',
+              icon: FUIIcons.autoBrightness,
+            ),
           ],
           onChanged: (value) => setState(() => mode = value),
         ),
