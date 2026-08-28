@@ -27,7 +27,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  dynamic_color: ^1.7.0
+  dynamic_color: ">=1.7.0 <3.0.0"
   easy_refresh: ^3.4.0
   fluentui_system_icons: ^1.1.273
   get: ^4.7.3
